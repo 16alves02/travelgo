@@ -24,7 +24,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php $itemStmt->execute([(int) $order['id']]); $items = $itemStmt->fetchAll(); ?>
         <section class="panel">
             <h2>Pedido #<?= (int) $order['id'] ?> - <?= e(money($order['total'])) ?></h2>
-            <p class="form-note">Estado: <?= e($order['status']) ?> | Data: <?= e(date('d/m/Y H:i', strtotime($order['created_at']))) ?></p>
+            <p class="form-note"><?= e(order_status_label($order['status'])) ?><?= !empty($order['method']) ? ' | Método: ' . e($order['method']) : '' ?> | Data: <?= e(date('d/m/Y H:i', strtotime($order['created_at']))) ?></p>
             <div class="table-wrap">
                 <table>
                     <thead><tr><th>Pacote</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th></tr></thead>

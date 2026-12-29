@@ -82,11 +82,11 @@ require_once __DIR__ . '/../includes/header.php';
 <form method="post" class="panel">
     <?= csrf_field() ?>
     <input type="hidden" name="id" value="<?= $editing !== null ? (int) $editing['id'] : 0 ?>">
-    <h2><?= $editing !== null ? 'Atualizar pacote' : 'Adicionar pacote' ?></h2>
+    <h2><?= $editing !== null ? 'Atualizar pacote' : 'Adicionar pacote/viagem' ?></h2>
     <div class="form-grid">
         <div class="field">
             <label for="title">Título</label>
-            <input id="title" name="title" required value="<?= e($values['title']) ?>">
+            <input id="title" name="title" required value="<?= e($values['title']) ?>" placeholder="Digita o nome do produto">
         </div>
         <div class="field">
             <label for="destination">Destino</label>
@@ -98,7 +98,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <div class="field">
             <label for="price">Preço (€)</label>
-            <input id="price" type="number" name="price" min="1" step="0.01" required value="<?= e($values['price']) ?>">
+            <input id="price" type="number" name="price" min="1" step="0.01" required value="<?= e($values['price']) ?>" placeholder="Digita o preço do produto">
         </div>
         <div class="field">
             <label for="duration_days">Duração (dias)</label>
@@ -110,10 +110,10 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
         <div class="field full">
             <label for="description">Descrição</label>
-            <textarea id="description" name="description" required><?= e($values['description']) ?></textarea>
+            <textarea id="description" name="description" required placeholder="Digita a descrição do produto"><?= e($values['description']) ?></textarea>
         </div>
     </div>
-    <button type="submit" class="btn btn-primary"><?= $editing !== null ? 'Atualizar' : 'Adicionar pacote' ?></button>
+    <button type="submit" class="btn btn-primary"><?= $editing !== null ? 'Atualizar' : 'Adicionar produto' ?></button>
     <?php if ($editing !== null): ?>
         <a class="btn btn-ghost" href="pacotes.php">Cancelar</a>
     <?php endif; ?>
@@ -122,7 +122,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="panel">
     <h2>Pacotes existentes</h2>
     <?php if ($packages === []): ?>
-        <p>Ainda não foram adicionados pacotes!</p>
+        <p>Ainda não foram adicionados produtos!</p>
     <?php else: ?>
         <div class="table-wrap">
             <table>

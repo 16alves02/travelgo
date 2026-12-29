@@ -12,10 +12,17 @@ if ($package === null) {
 }
 
 $pageTitle = $package['title'];
+$pageDescription = $package['description'];
+$relatedStmt = db()->prepare(
+    'SELECT * FROM packages WHERE id != ? ORDER BY (country = ?) DESC, created_at DESC, id DESC LIMIT 3'
+);
+$relatedStmt->execute([(int) $package['id'], $package['country']]);
+$related = $relatedStmt->fetchAll();
 require_once __DIR__ . '/includes/header.php';
 $isFavourite = in_array((int) $package['id'], favourite_ids(), true);
 ?>
 
+<p class="lead"><a href="index.php">Página Inicial</a> / <a href="loja.php">Pacotes</a> / <?= e($package['title']) ?></p>
 <div class="detail">
     <img class="main" src="<?= e(img_url($package['image_url'])) ?>" alt="Fotografia de <?= e($package['destination']) ?>">
     <div>
@@ -46,5 +53,16 @@ $isFavourite = in_array((int) $package['id'], favourite_ids(), true);
         <p class="form-note">Reserva de demonstração, sem pagamento real.</p>
     </div>
 </div>
+
+<?php if ($related !== []): ?>
+    <section class="block">
+        <h2>Também podes gostar</h2>
+        <div class="grid">
+            <?php foreach ($related as $item) {
+                package_card($item, favourite_ids());
+            } ?>
+        </div>
+    </section>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

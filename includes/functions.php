@@ -161,7 +161,12 @@ function latest_packages(int $limit = 6): array
     return $stmt->fetchAll();
 }
 
-function search_packages(string $term, ?float $maxPrice, ?int $maxDays, string $sort): array
+function order_status_label(string $status): string
+{
+    return $status === 'concluido' ? 'Pagamento concluído' : 'Pagamento pendente';
+}
+
+function search_packages(string $term, ?float $maxPrice, ?int $maxDays, string $sort, string $country = '', ?float $minPrice = null): array
 {
     $sql = 'SELECT * FROM packages WHERE 1 = 1';
     $params = [];
@@ -170,6 +175,14 @@ function search_packages(string $term, ?float $maxPrice, ?int $maxDays, string $
         $sql .= ' AND (title LIKE ? OR destination LIKE ? OR country LIKE ? OR description LIKE ?)';
         $like = '%' . $term . '%';
         array_push($params, $like, $like, $like, $like);
+    }
+    if ($country !== '') {
+        $sql .= ' AND country = ?';
+        $params[] = $country;
+    }
+    if ($minPrice !== null) {
+        $sql .= ' AND price >= ?';
+        $params[] = $minPrice;
     }
     if ($maxPrice !== null) {
         $sql .= ' AND price <= ?';

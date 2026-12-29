@@ -44,7 +44,7 @@ if (preg_match('#^/assets/(css|js|img)/[A-Za-z0-9._-]+$#', $path) === 1) {
 $pages = [
     '/index.php', '/loja.php', '/pesquisa.php', '/pacote.php', '/sobre.php',
     '/contacto.php', '/carrinho.php', '/pedidos.php', '/favoritos.php',
-    '/login.php', '/registo.php', '/logout.php',
+    '/login.php', '/registo.php', '/logout.php', '/perfil.php',
     '/admin/index.php', '/admin/pacotes.php', '/admin/pedidos.php',
     '/admin/utilizadores.php', '/admin/mensagens.php',
 ];
@@ -62,7 +62,14 @@ if (in_array($path, $pages, true)) {
 http_response_code(404);
 header('Content-Type: text/html; charset=UTF-8');
 echo '<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8">'
-    . '<title>Página não encontrada - TravelGo!</title></head><body>'
+    . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    . '<title>Página não encontrada - TravelGo!</title>'
+    . '<link rel="icon" type="image/png" href="/assets/img/logo.png">'
+    . '<link rel="stylesheet" href="/assets/css/style.css"></head><body>'
+    . '<main class="container"><div class="empty not-found">'
+    . '<img src="/assets/img/logo.png" alt="Logótipo TravelGo!" width="512" height="896">'
     . '<h1>Página não encontrada</h1>'
-    . '<p>Esta página não existe. <a href="/index.php">Voltar ao início</a></p>'
-    . '</body></html>';
+    . '<p>Esta página não existe ou já não está disponível.</p>'
+    . '<p><a class="btn btn-primary" href="/index.php">Voltar ao início</a> '
+    . '<a class="btn btn-ghost" href="/loja.php">Ver pacotes</a></p>'
+    . '</div></main></body></html>';

@@ -44,6 +44,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <h1 class="page-title">Entre em contacto connosco</h1>
+<p class="lead">Página Inicial / Contacto</p>
 <p class="lead">Preenche os teus dados e a mensagem. A mensagem é enviada para o administrador.</p>
 
 <?php foreach ($errors as $error): ?>
@@ -51,24 +52,25 @@ require_once __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
 
 <form method="post" class="panel narrow">
+    <h2>Diga algo!</h2>
     <?= csrf_field() ?>
     <div class="field">
         <label for="name">Nome</label>
-        <input id="name" name="name" required value="<?= e($values['name']) ?>" autocomplete="name">
+        <input id="name" name="name" required value="<?= e($values['name']) ?>" autocomplete="name" placeholder="Digita o teu nome">
     </div>
     <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" required value="<?= e($values['email']) ?>" autocomplete="email">
+        <input id="email" type="email" name="email" required value="<?= e($values['email']) ?>" autocomplete="email" placeholder="Digita o teu e-mail">
     </div>
     <div class="field">
         <label for="phone">Telefone (opcional)</label>
-        <input id="phone" name="phone" value="<?= e($values['phone']) ?>" autocomplete="tel">
+        <input id="phone" name="phone" value="<?= e($values['phone']) ?>" autocomplete="tel" placeholder="Digita o teu número">
     </div>
     <div class="field">
         <label for="message">Mensagem</label>
-        <textarea id="message" name="message" required><?= e($values['message']) ?></textarea>
+        <textarea id="message" name="message" required placeholder="Digita a tua mensagem"><?= e($values['message']) ?></textarea>
     </div>
-    <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+    <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
 </form>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

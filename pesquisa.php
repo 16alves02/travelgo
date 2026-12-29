@@ -6,8 +6,11 @@ $term = trim((string) ($_GET['q'] ?? ''));
 $maxPrice = isset($_GET['preco']) && $_GET['preco'] !== '' ? (float) $_GET['preco'] : null;
 $maxDays = isset($_GET['dias']) && $_GET['dias'] !== '' ? (int) $_GET['dias'] : null;
 $sort = (string) ($_GET['ordenar'] ?? 'recentes');
+$country = trim((string) ($_GET['pais'] ?? ''));
+$minPrice = isset($_GET['preco_min']) && $_GET['preco_min'] !== '' ? (float) $_GET['preco_min'] : null;
+$countries = db()->query('SELECT DISTINCT country FROM packages ORDER BY country')->fetchAll(PDO::FETCH_COLUMN);
 
-$packages = search_packages($term, $maxPrice, $maxDays, $sort);
+$packages = search_packages($term, $maxPrice, $maxDays, $sort, $country, $minPrice);
 $favourites = favourite_ids();
 ?>
 
@@ -18,6 +21,19 @@ $favourites = favourite_ids();
     <div class="field">
         <label for="q">Destino ou palavra-chave</label>
         <input id="q" type="search" name="q" value="<?= e($term) ?>" placeholder="Ex.: Santorini, praia, Japão">
+    </div>
+    <div class="field">
+        <label for="pais">País</label>
+        <select id="pais" name="pais">
+            <option value="">Todos os países</option>
+            <?php foreach ($countries as $option): ?>
+                <option value="<?= e($option) ?>" <?= $country === $option ? 'selected' : '' ?>><?= e($option) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="field">
+        <label for="preco_min">Preço mínimo (€)</label>
+        <input id="preco_min" type="number" name="preco_min" min="0" step="50" value="<?= $minPrice !== null ? e((string) $minPrice) : '' ?>">
     </div>
     <div class="field">
         <label for="preco">Preço máximo (€)</label>

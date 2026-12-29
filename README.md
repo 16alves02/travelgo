@@ -7,16 +7,30 @@ com as melhorias que o relatório original listava como desenvolvimento futuro
 
 ## Funcionalidades
 
-- Página inicial com hero "As melhores viagens estão aqui!", últimos pacotes, sobre e contacto.
+- Página inicial com hero "As melhores viagens estão aqui!", últimos produtos,
+  sobre e contacto, barra "Novo Login | Registo" e ícones de pesquisa,
+  utilizador e carrinho, como no original.
 - Loja de pacotes com quantidade e adicionar ao carrinho.
-- Pesquisa com filtros por destino, preço máximo, duração máxima e ordenação.
-- Página de detalhe de cada pacote.
-- Sobre com avaliações dos clientes.
-- Contacto com mensagens guardadas para o administrador.
-- Login e registo, com papel de administrador.
-- Carrinho, pedidos do utilizador e favoritos.
-- Painel de administração: estatísticas, pacotes (criar, atualizar, excluir),
-  pedidos, utilizadores (excluir) e mensagens (excluir).
+- Pesquisa com filtros por destino, país, preço mínimo e máximo, duração
+  máxima e ordenação.
+- Página de detalhe de cada pacote, com pacotes relacionados.
+- Sobre com "Porque escolher-nos?" e avaliação dos nossos clientes;
+  utilizadores com sessão podem publicar a sua avaliação.
+- Contacto ("Diga algo!") com mensagens guardadas para o administrador.
+- Login, registo e perfil do utilizador (dados pessoais e palavra-passe),
+  com papel de administrador.
+- Carrinho com excluir tudo e checkout com os campos do pedido original
+  (nome, telefone, email, método e endereço), pedidos do utilizador
+  e favoritos.
+- Painel de administração com as oito caixas do original (total pendentes,
+  pagamentos concluídos, pedidos realizados, produtos adicionados,
+  utilizadores normais, utilizadores administradores, total de contas e
+  novas mensagens), pacotes (criar, atualizar, excluir), pedidos com
+  gestão do estado do pagamento, utilizadores (excluir) e mensagens (excluir).
+- Seed com os pacotes do projeto original de 2023 tal como aparecem na
+  apresentação da PAP (Cancún, Seychelles, Phi Phi Islands, Pacote
+  Aventureiro, Pacote Cultural na Cidade e Pacote Relaxante na Praia),
+  além dos pacotes de demonstração do remake.
 
 A imagem de cada pacote é um caminho local em `assets/img/` ou um URL https
 validado, em vez de upload de ficheiro: mais simples e mais seguro.
@@ -92,7 +106,7 @@ Limites honestos da demo:
 ## Estrutura
 
 - `index.php`, `loja.php`, `pesquisa.php`, `pacote.php`, `sobre.php`,
-  `contacto.php`, `carrinho.php`, `pedidos.php`, `favoritos.php`,
+  `contacto.php`, `carrinho.php`, `pedidos.php`, `favoritos.php`, `perfil.php`,
   `login.php`, `registo.php`, `logout.php` - páginas públicas e do utilizador,
   com os nomes do projeto original.
 - `admin/` - painel de administração (index, pacotes, pedidos, utilizadores, mensagens).

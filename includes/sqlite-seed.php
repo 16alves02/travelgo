@@ -32,6 +32,11 @@ CREATE TABLE IF NOT EXISTS packages (
 CREATE TABLE IF NOT EXISTS orders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    customer_name TEXT,
+    phone TEXT,
+    email TEXT,
+    method TEXT,
+    address TEXT,
     total REAL NOT NULL,
     status TEXT NOT NULL DEFAULT 'pendente',
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -61,6 +66,7 @@ CREATE TABLE IF NOT EXISTS favourites (
 );
 CREATE TABLE IF NOT EXISTS reviews (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     name TEXT NOT NULL,
     rating INTEGER NOT NULL,
     comment TEXT NOT NULL,
@@ -102,6 +108,24 @@ function travelgo_sqlite_seed_data(PDO $pdo): void
         ['Costa Amalfitana de carro', 'Positano', 'Itália', 999.00, 6,
          'Positano, Amalfi e Ravello pela estrada mais bonita de Itália, com paragens para limoncello e banhos de mar.',
          'assets/img/amalfi.jpg'],
+        ['Pacote de férias em Cancún', 'Cancún', 'México', 1355.00, 7,
+         'Sete dias de praia e mar turquesa em Cancún, com hotel junto à zona hoteleira e passeio às ruínas maias incluído.',
+         'assets/img/amalfi.jpg'],
+        ['Pacote de férias em Seychelles', 'Seychelles', 'Seychelles', 2895.00, 14,
+         'Duas semanas entre praias de areia branca e rochas de granito, com barco entre ilhas e snorkeling incluídos.',
+         'assets/img/maldivas.jpg'],
+        ['Pacote de férias em Phi Phi Islands', 'Phi Phi Islands', 'Tailândia', 965.00, 8,
+         'Oito dias nas ilhas Phi Phi, com passeio de barco à baía de Maya Bay, snorkeling e tempo livre na praia.',
+         'assets/img/bali.jpg'],
+        ['Pacote Aventureiro', 'Serra e lagoas', 'Portugal', 150.00, 3,
+         'Desfrute de dias de tranquilidade e paz com o nosso pacote relaxante na praia.',
+         'assets/img/islandia.jpg'],
+        ['Pacote Cultural na Cidade', 'Cidade histórica', 'Portugal', 100.00, 2,
+         'Mergulhe na riqueza cultural de uma cidade encantadora com o nosso pacote cultural.',
+         'assets/img/porto.jpg'],
+        ['Pacote Relaxante na Praia', 'Praia', 'Portugal', 200.00, 4,
+         'Desfrute de dias de tranquilidade e paz com o nosso pacote relaxante na praia.',
+         'assets/img/amalfi.jpg'],
     ];
     $packageStmt = $pdo->prepare(
         'INSERT INTO packages (title, destination, country, price, duration_days, description, image_url)
@@ -130,6 +154,23 @@ function travelgo_sqlite_ensure(PDO $pdo): void
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'"
     )->fetch();
     if ($exists !== false) {
+        // Bases criadas por versões anteriores: acrescentar colunas novas.
+        $columns = [
+            'orders' => ['customer_name' => 'TEXT', 'phone' => 'TEXT', 'email' => 'TEXT',
+                         'method' => 'TEXT', 'address' => 'TEXT'],
+            'reviews' => ['user_id' => 'INTEGER'],
+        ];
+        foreach ($columns as $table => $add) {
+            $have = array_column(
+                $pdo->query("PRAGMA table_info($table)")->fetchAll(),
+                'name'
+            );
+            foreach ($add as $column => $type) {
+                if (!in_array($column, $have, true)) {
+                    $pdo->exec("ALTER TABLE $table ADD COLUMN $column $type");
+                }
+            }
+        }
         return;
     }
 

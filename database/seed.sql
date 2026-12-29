@@ -40,3 +40,25 @@ INSERT INTO reviews (name, rating, comment) VALUES
     ('Mariana S.', 5, 'Reservei Santorini em cinco minutos e correu tudo como descrito. O pôr do sol em Oia vale cada euro.'),
     ('Tiago R.', 5, 'O pacote do Porto e Douro foi perfeito para um fim de semana prolongado. Hotel central e tudo organizado.'),
     ('Inês C.', 4, 'A viagem à Islândia foi incrível. Só faltou mais um dia para a lagoa glaciar, mas recomendo na mesma.');
+
+-- Pacotes do projeto original de 2023, tal como aparecem na apresentação da PAP
+-- (nome, preço e descrição originais; duração e fotografia são de demonstração).
+INSERT INTO packages (title, destination, country, price, duration_days, description, image_url) VALUES
+    ('Pacote de férias em Cancún', 'Cancún', 'México', 1355.00, 7,
+     'Sete dias de praia e mar turquesa em Cancún, com hotel junto à zona hoteleira e passeio às ruínas maias incluído.',
+     'assets/img/amalfi.jpg'),
+    ('Pacote de férias em Seychelles', 'Seychelles', 'Seychelles', 2895.00, 14,
+     'Duas semanas entre praias de areia branca e rochas de granito, com barco entre ilhas e snorkeling incluídos.',
+     'assets/img/maldivas.jpg'),
+    ('Pacote de férias em Phi Phi Islands', 'Phi Phi Islands', 'Tailândia', 965.00, 8,
+     'Oito dias nas ilhas Phi Phi, com passeio de barco à baía de Maya Bay, snorkeling e tempo livre na praia.',
+     'assets/img/bali.jpg'),
+    ('Pacote Aventureiro', 'Serra e lagoas', 'Portugal', 150.00, 3,
+     'Desfrute de dias de tranquilidade e paz com o nosso pacote relaxante na praia.',
+     'assets/img/islandia.jpg'),
+    ('Pacote Cultural na Cidade', 'Cidade histórica', 'Portugal', 100.00, 2,
+     'Mergulhe na riqueza cultural de uma cidade encantadora com o nosso pacote cultural.',
+     'assets/img/porto.jpg'),
+    ('Pacote Relaxante na Praia', 'Praia', 'Portugal', 200.00, 4,
+     'Desfrute de dias de tranquilidade e paz com o nosso pacote relaxante na praia.',
+     'assets/img/amalfi.jpg');
