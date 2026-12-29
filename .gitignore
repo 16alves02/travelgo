@@ -1,0 +1,5 @@
+# Base de dados local e ficheiros temporários
+database/*.sqlite
+database/*.sqlite-journal
+*.log
+.DS_Store
