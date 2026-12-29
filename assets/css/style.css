@@ -40,6 +40,7 @@ a:hover { color: var(--orange-dark); }
 .site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .header-inner { display: flex; align-items: center; gap: 1.5rem; padding-block: .8rem; flex-wrap: wrap; }
 .logo { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.7rem; font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
+img { max-width: 100%; }
 .logo-img { height: 46px; width: auto; display: block; }
 .logo-travel { color: var(--orange); }
 .logo-go { color: var(--blue); }

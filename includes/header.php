@@ -18,7 +18,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
     <meta property="og:title" content="<?= e($pageTitle) ?> - TravelGo!">
     <meta property="og:description" content="<?= e($pageDescription ?? 'As melhores viagens estão aqui! Crie memórias inesquecíveis e descubra destinos incríveis.') ?>">
     <meta property="og:image" content="<?= e(url('assets/img/logo.png')) ?>">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('assets/css/style.css?v=20261229b')) ?>">
     <link rel="icon" type="image/png" href="<?= e(url('assets/img/logo.png')) ?>">
 </head>
 <body>
@@ -36,7 +36,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
 <header class="site-header">
     <div class="container header-inner">
         <a class="logo" href="<?= e(url('index.php')) ?>" aria-label="TravelGo! - página inicial">
-            <img class="logo-img" src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="512" height="896"><span><span class="logo-travel">Travel</span><span class="logo-go">Go!</span></span>
+            <img class="logo-img" style="height:46px;width:auto" src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="512" height="896"><span><span class="logo-travel">Travel</span><span class="logo-go">Go!</span></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
         <nav id="menu" class="main-nav" aria-label="Navegação principal">

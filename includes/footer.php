@@ -31,7 +31,7 @@
             <p class="footer-note">Projeto de demonstração. As reservas não envolvem pagamentos reais.</p>
         </section>
     </div>
-    <p class="container footer-base"><img class="footer-logo" src="<?= e(url('assets/img/logo.png')) ?>" alt="Logótipo TravelGo!" width="512" height="896"> TravelGo! - As melhores viagens estão aqui.</p>
+    <p class="container footer-base"><img class="footer-logo" style="height:52px;width:auto;vertical-align:middle" src="<?= e(url('assets/img/logo.png')) ?>" alt="Logótipo TravelGo!" width="512" height="896"> TravelGo! - As melhores viagens estão aqui.</p>
 </footer>
 <script src="<?= e(url('assets/js/main.js')) ?>" defer></script>
 </body>
