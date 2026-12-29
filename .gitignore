@@ -3,3 +3,4 @@ database/*.sqlite
 database/*.sqlite-journal
 *.log
 .DS_Store
+.vercel

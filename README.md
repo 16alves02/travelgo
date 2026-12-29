@@ -70,6 +70,25 @@ DB_DRIVER=sqlite php -S localhost:8080 -t .
 
 O MySQL continua a ser o motor principal, fiel ao original.
 
+## Demo online (Vercel)
+
+Demo pública em https://travelgo-16alves02.vercel.app
+
+O Vercel não corre PHP/MySQL de forma nativa, por isso a demo usa o
+runtime comunitário `vercel-php` (PHP 8.3), configurado no `vercel.json`,
+com o front controller `api/index.php` a servir as páginas originais.
+Como não há servidor MySQL, a demo usa SQLite em `/tmp`, criado e semeado
+automaticamente em cada instância (`DB_DRIVER=sqlite` e
+`DB_SQLITE_PATH=/tmp/travelgo.sqlite`).
+
+Limites honestos da demo:
+
+- Os dados são efémeros: contas novas, pedidos, mensagens e alterações
+  do administrador desaparecem quando a instância reinicia (cold start).
+- As contas de demonstração acima funcionam sempre, porque a base é
+  semeada de novo em cada arranque.
+- Para uso real, correr localmente com MySQL, como descrito acima.
+
 ## Estrutura
 
 - `index.php`, `loja.php`, `pesquisa.php`, `pacote.php`, `sobre.php`,
@@ -79,7 +98,9 @@ O MySQL continua a ser o motor principal, fiel ao original.
 - `admin/` - painel de administração (index, pacotes, pedidos, utilizadores, mensagens).
 - `includes/` - configuração, ligação PDO, funções partilhadas, cabeçalho e rodapé.
 - `database/` - `schema.sql`, `seed.sql` e o setup alternativo em SQLite.
-- `assets/` - CSS e JavaScript.
+- `assets/` - CSS, JavaScript e fotografias dos pacotes.
+- `api/index.php` e `vercel.json` - front controller e configuração da
+  demo no Vercel (não são usados na execução local).
 
 ## Segurança
 
