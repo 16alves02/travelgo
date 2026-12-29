@@ -13,14 +13,14 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
     <title><?= e($pageTitle) ?> - TravelGo!</title>
     <meta name="description" content="TravelGo! - pacotes de viagem para descobrir o mundo ao melhor preço.">
     <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230e3a45'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23f97316' font-family='Arial' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="<?= e(url('assets/img/logo.png')) ?>">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
 <header class="site-header">
     <div class="container header-inner">
         <a class="logo" href="<?= e(url('index.php')) ?>" aria-label="TravelGo! - página inicial">
-            <span class="logo-travel">Travel</span><span class="logo-go">Go!</span>
+            <img class="logo-img" src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="164" height="296"><span><span class="logo-travel">Travel</span><span class="logo-go">Go!</span></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
         <nav id="menu" class="main-nav" aria-label="Navegação principal">
